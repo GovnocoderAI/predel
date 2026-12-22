@@ -1,0 +1,92 @@
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #eef0f6;
+  --bg-2: #e5e8f2;
+  --pan: #ffffff;
+  --pan-2: #f7f8fc;
+  --ink: #232640;
+  --ink-2: #3a3e5c;
+  --mut: #666b85;
+  --ln: #e2e5f0;
+  --ln-2: #d5d9e8;
+  --acc: #6252dc;
+  --acc-hover: #5645cf;
+  --acc-ink: #ffffff;
+  --acc-soft: #ece9ff;
+  --acc-2: #12876b;
+  --acc-2-soft: #dcf7ef;
+  --warn: #d94a22;
+  --warn-soft: #fde9e2;
+  --ok: #12795e;
+  --ok-soft: #ddf5ee;
+  --sh: 0 8px 28px rgba(40, 50, 100, 0.1);
+  --sh-sm: 0 3px 12px rgba(40, 50, 100, 0.08);
+  --sh-lg: 0 24px 64px rgba(40, 50, 100, 0.16);
+  --header-bg: rgba(255, 255, 255, 0.82);
+  --hero-glow: rgba(108, 92, 231, 0.28);
+  --hero-glow-2: rgba(57, 208, 167, 0.22);
+  --r: 16px;
+  --r-sm: 12px;
+  --r-xs: 9px;
+  --font: ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #12141c;
+  --bg-2: #171a24;
+  --pan: #1b1e29;
+  --pan-2: #222635;
+  --ink: #e9ebf4;
+  --ink-2: #cfd3e5;
+  --mut: #a1a7c0;
+  --ln: #2a2f3e;
+  --ln-2: #363c50;
+  --acc: #9d90f7;
+  --acc-hover: #b2a7fb;
+  --acc-ink: #141226;
+  --acc-soft: #28244c;
+  --acc-2: #3fd3ac;
+  --acc-2-soft: #173a33;
+  --warn: #ff7a52;
+  --warn-soft: #41231b;
+  --ok: #49d6ad;
+  --ok-soft: #173a33;
+  --sh: 0 8px 28px rgba(0, 0, 0, 0.42);
+  --sh-sm: 0 3px 12px rgba(0, 0, 0, 0.3);
+  --sh-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --header-bg: rgba(27, 30, 41, 0.82);
+  --hero-glow: rgba(138, 123, 245, 0.24);
+  --hero-glow-2: rgba(63, 211, 172, 0.16);
+}
+
+:root[data-theme='blue'] {
+  color-scheme: dark;
+  --bg: #0b1630;
+  --bg-2: #0f1d3f;
+  --pan: #122043;
+  --pan-2: #172a55;
+  --ink: #e7ecff;
+  --ink-2: #cdd7f5;
+  --mut: #a6b7df;
+  --ln: #1d2c55;
+  --ln-2: #2a3c6b;
+  --acc: #9d90f7;
+  --acc-hover: #b2a7fb;
+  --acc-ink: #0e1225;
+  --acc-soft: #1f2b5f;
+  --acc-2: #3fd3ac;
+  --acc-2-soft: #14383b;
+  --warn: #ff8660;
+  --warn-soft: #3d2625;
+  --ok: #49d6ad;
+  --ok-soft: #14383b;
+  --sh: 0 8px 28px rgba(0, 0, 0, 0.42);
+  --sh-sm: 0 3px 12px rgba(0, 0, 0, 0.3);
+  --sh-lg: 0 24px 64px rgba(0, 0, 0, 0.55);
+  --header-bg: rgba(18, 32, 67, 0.84);
+  --hero-glow: rgba(138, 123, 245, 0.28);
+  --hero-glow-2: rgba(63, 211, 172, 0.16);
+}
