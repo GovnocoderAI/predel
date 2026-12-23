@@ -1,0 +1,132 @@
+.sections-page {
+  padding-top: 22px;
+}
+
+.sections-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.sections-head h1 {
+  margin-top: 9px;
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -0.035em;
+}
+
+.sections-head p {
+  margin-top: 8px;
+  max-width: 720px;
+  color: var(--mut);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.sections-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.sections-task {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border-radius: 15px;
+  box-shadow: none;
+}
+
+.sections-task__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: var(--acc-soft);
+  color: var(--acc);
+}
+
+.sections-task__body {
+  min-width: 0;
+}
+
+.sections-task__body h2 {
+  margin-top: 4px;
+  font-size: 18px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.sections-task__body p {
+  margin-top: 4px;
+  color: var(--mut);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.sections-frame-wrap {
+  height: clamp(620px, calc(100vh - 250px), 980px);
+  padding: 6px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--pan-2);
+}
+
+.sections-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 13px;
+  background: #eef0f6;
+}
+
+.sections-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 74px;
+  z-index: 60;
+  max-width: calc(100vw - 28px);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--pan);
+  box-shadow: var(--sh-lg);
+  font-size: 12.5px;
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+
+@media (max-width: 720px) {
+  .sections-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sections-actions {
+    width: 100%;
+  }
+
+  .sections-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .sections-frame-wrap {
+    height: clamp(560px, 72vh, 820px);
+    padding: 4px;
+    border-radius: 15px;
+  }
+
+  .sections-frame {
+    border-radius: 11px;
+  }
+}
