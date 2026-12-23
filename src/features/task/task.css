@@ -108,6 +108,22 @@
   line-height: 1.7;
 }
 
+.task-figure {
+  margin: 14px 0 4px;
+  padding: 10px;
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  background: var(--pan-2);
+  overflow-x: auto;
+}
+
+.task-figure svg {
+  width: 100%;
+  min-width: 420px;
+  height: auto;
+  color: var(--ink);
+}
+
 .task-hint {
   display: flex;
   align-items: flex-start;

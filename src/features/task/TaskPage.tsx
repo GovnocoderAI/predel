@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { Link, useOutletContext, useParams } from 'react-router-dom'
 import { RichText } from '../../components/RichText'
+import { TaskFigure } from '../../components/TaskFigure'
 import { answerInputHint, answerPlaceholder, checkAnswer, formatAnswer, type CheckResult } from '../../lib/answers'
 import { difficultyLabel } from '../../lib/bank'
 import { getExamNumber, getSubject, type SubjectId } from '../../lib/subjects'
@@ -223,6 +224,7 @@ export function TaskPage() {
               </span>
             </div>
             <RichText content={task.statement} className="task-statement__text" />
+            {task.figure ? <TaskFigure id={task.figure} /> : null}
             {task.hint ? (
               <div className="task-hint">
                 <Lightbulb size={17} />
