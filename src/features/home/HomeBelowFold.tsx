@@ -1,15 +1,27 @@
+import type { CSSProperties } from 'react'
 import {
+  ArrowRight,
+  Atom,
   BookOpen,
   Box,
   Check,
+  Cpu,
   GraduationCap,
   LayoutGrid,
   Library,
   PenTool,
   Ruler,
+  Sigma,
   Timer,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { SUBJECT_LIST, formatDuration, type SubjectId } from '../../lib/subjects'
+
+const subjectIcons: Record<SubjectId, typeof Sigma> = {
+  math: Sigma,
+  physics: Atom,
+  informatics: Cpu,
+}
 
 const features = [
   {
@@ -112,6 +124,66 @@ function BoardPreview() {
 export default function HomeBelowFold() {
   return (
     <>
+      <section className="section subjects-section" id="subjects">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <span className="eyebrow">Направления</span>
+              <h2>Выбери свой экзамен</h2>
+            </div>
+            <p>Каждый предмет устроен по официальной структуре ЕГЭ 2027: номера, части, баллы и время.</p>
+          </div>
+          <div className="subjects-grid">
+            {SUBJECT_LIST.map((subject) => {
+              const Icon = subjectIcons[subject.id]
+              return (
+                <article
+                  key={subject.id}
+                  className="subject-card card"
+                  style={
+                    {
+                      '--subject-color': subject.color,
+                      '--subject-soft': subject.colorSoft,
+                      '--subject-gradient': subject.gradient,
+                    } as CSSProperties
+                  }
+                >
+                  <div className="subject-card__top">
+                    <span className="subject-card__icon">
+                      <Icon size={25} strokeWidth={1.9} />
+                    </span>
+                    <span className="badge">{subject.profile}</span>
+                  </div>
+                  <h3>{subject.name}</h3>
+                  <p className="subject-card__tagline">{subject.tagline}</p>
+                  <p className="subject-card__desc">{subject.description}</p>
+                  <div className="subject-card__meta">
+                    <span>
+                      <strong>{subject.taskCount}</strong> заданий
+                    </span>
+                    <span>
+                      <strong>{subject.maxPrimary}</strong> первичных
+                    </span>
+                    <span>
+                      <strong>{formatDuration(subject.durationMinutes)}</strong>
+                    </span>
+                  </div>
+                  <div className="subject-card__actions">
+                    <Link to={`/${subject.id}`} className="btn btn--primary">
+                      Открыть предмет
+                      <ArrowRight size={16} />
+                    </Link>
+                    <Link to={`/${subject.id}/tasks`} className="btn btn--ghost">
+                      Банк задач
+                    </Link>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        </div>
+      </section>
+
       <section className="section features-section">
         <div className="container">
           <div className="section-head">
