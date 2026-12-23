@@ -28,7 +28,22 @@ test.describe('визуальные снимки', () => {
     { name: 'task-detailed', route: '/#/math/task/math-13-01', ready: 'Развёрнутое решение' },
     { name: 'builder-math', route: '/#/math/builder', ready: 'Предпросмотр варианта' },
     { name: 'trainer-math', route: '/#/math/trainer', ready: 'Проверь себя в формате настоящего ЕГЭ' },
+    { name: 'boards-list', route: '/#/boards', ready: 'Досок пока нет' },
   ]
+
+  test('редактор доски', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('./#/boards')
+    await page.getByRole('button', { name: 'Новая доска' }).click()
+    await expect(page.locator('.board-canvas')).toBeVisible()
+    await expect(page.locator('.board-save')).toHaveText('Сохранено')
+    await page.evaluate(() => document.fonts.ready)
+    await expect(page).toHaveScreenshot('board-editor.png', {
+      fullPage: true,
+      animations: 'disabled',
+      maxDiffPixelRatio: 0.02,
+    })
+  })
 
   for (const item of pages) {
     test(`страница ${item.name}`, async ({ page }) => {

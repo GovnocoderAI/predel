@@ -31,6 +31,8 @@ const TaskPage = lazy(() => import('./features/task/TaskPage').then((module) => 
 const BuilderPage = lazy(() => import('./features/builder/BuilderPage').then((module) => ({ default: module.BuilderPage })))
 const TrainerPage = lazy(() => import('./features/trainer/TrainerPage').then((module) => ({ default: module.TrainerPage })))
 const AttemptPage = lazy(() => import('./features/trainer/AttemptPage').then((module) => ({ default: module.AttemptPage })))
+const BoardsPage = lazy(() => import('./features/boards/BoardsPage').then((module) => ({ default: module.BoardsPage })))
+const BoardPage = lazy(() => import('./features/boards/BoardPage').then((module) => ({ default: module.BoardPage })))
 
 function PageLoader() {
   return (
@@ -258,26 +260,8 @@ function AppFrame() {
             <Route path="methods" element={<SubjectPlaceholder view="methods" />} />
             <Route path="methods/:methodId" element={<SubjectPlaceholder view="method" />} />
           </Route>
-          <Route
-            path="/boards"
-            element={
-              <PlaceholderPage
-                eyebrow="Инструменты"
-                title="Доски"
-                description="Личные доски и доски, привязанные к задачам. Карандаш, ластик, линейка, фигуры, формулы и экспорт появятся в отдельной ветке."
-              />
-            }
-          />
-          <Route
-            path="/boards/:boardId"
-            element={
-              <PlaceholderPage
-                eyebrow="Инструменты"
-                title="Рабочая доска"
-                description="Редактор доски появится в ветке инструментов."
-              />
-            }
-          />
+          <Route path="/boards" element={<BoardsPage />} />
+          <Route path="/boards/:boardId" element={<BoardPage />} />
           <Route
             path="/sections"
             element={
