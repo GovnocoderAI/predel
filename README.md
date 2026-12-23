@@ -1,32 +1,112 @@
-# React + TypeScript + Vite
+# Предел
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Платформа подготовки к ЕГЭ по профильной математике, физике и информатике.
 
-Currently, two official plugins are available:
+Онлайн-версия: https://govnocoderai.github.io/predel/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Возможности
 
-## React Compiler
+- Банк из 72 задач в формате ЕГЭ 2027: по одной задаче на каждый номер трёх предметов.
+- Фильтры по номеру, сложности, теме и статусу, поиск, сортировка и сохранение фильтров в адресе.
+- Страница задачи: условие с формулами KaTeX, иллюстрации, автопроверка краткого ответа, развёрнутое решение, самопроверка части 2 по критериям.
+- Конструктор вариантов: полный вариант по структуре экзамена, ручной выбор номеров, сборка из корзины и импорт по ссылке.
+- Тренажёр экзамена: таймер, навигация по заданиям, отметки, бланк ответов, завершение попытки, результат по номерам и работа над ошибками.
+- Методы решения: 17 статей с теорией, алгоритмом, разобранным примером, частыми ошибками и связанными задачами.
+- Доски: карандаш, ластик, прямая, линейка с длиной, прямоугольник, эллипс, стрелка, текст, формула, оси, сетка, отмена и повтор, экспорт PNG/JSON, импорт JSON, автосохранение в IndexedDB.
+- 3D-конструктор сечений: движок из `sechenie-engine` с построением сечения, доказательством, измерениями и пресетом для задачи № 14.
+- Прогресс по предметам, последние действия, слабые места и история попыток.
+- Три темы оформления: светлая, тёмная и синяя.
+- Экспорт и импорт резервной копии прогресса, вариантов и настроек.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Стек
 
-## Expanding the Oxlint configuration
+- Vite, React 19, TypeScript.
+- React Router с hash-роутингом для GitHub Pages.
+- Zustand и localStorage для прогресса, вариантов и настроек.
+- IndexedDB (`idb`) для досок.
+- KaTeX, React Markdown, remark-math, remark-gfm.
+- lucide-react для иконок.
+- Vitest, Testing Library, Playwright, axe-core.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Запуск
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Сборка и предпросмотр:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Проверки
+
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run test:content
+npm run build
+npm run test:e2e
+```
+
+- `npm run test` — модульные и компонентные тесты, включая fuzz-тесты проверки ответов, генерацию вариантов, ссылки, доски и импорт данных.
+- `npm run test:content` — строгая проверка контента: схема, уникальность идентификаторов, покрытие всех номеров задач и методов, ссылки между задачами и методами.
+- `npm run test:e2e` — сценарии Playwright для десктопа и мобильного вида: банк, задача, конструктор, экзамен, доски, сечения, методы, прогресс и настройки.
+- E2E-набор также содержит проверки доступности axe-core, отсутствия горизонтального переполнения на ширинах 320–2560 px и визуальные снимки ключевых экранов.
+
+## Контент
+
+Стартовый банк — 72 авторских задания, составленных по спецификации и демонстрационным вариантам ЕГЭ 2027 года. Официальные документы ФИПИ использованы как ориентир по структуре, весам и времени экзамена; тексты условий и решения написаны самостоятельно. Полный открытый банк ФИПИ не выгружается: у открытого банка нет публичного API с готовыми ответами, а массовая выгрузка контента не приветствуется.
+
+Контент лежит в `src/content/packs/*.json` и описывается схемой `src/content/schema.ts`:
+
+- `numeric`, `text`, `sequence`, `choice` — автопроверяемые ответы;
+- `detailed` — развёрнутый ответ с критериями и эталоном;
+- `figure` — идентификатор SVG-иллюстрации;
+- `sectionPreset` — пресет для 3D-конструктора сечений;
+- `methodIds` — связи с методическими статьями.
+
+## Структура
+
+```text
+src/app             оболочка, роуты, 404
+src/components      RichText, TaskFigure, логотип, переключатель темы
+src/content         схема и пакеты задач и методов
+src/features        главная, предмет, банк, задача, конструктор, тренажёр, доски, сечения, методы, прогресс, настройки
+src/lib             ответы, контент, варианты, доски, сечения, перенос данных
+src/stores          настройки, прогресс, варианты
+public/sections     движок сечений и мост postMessage
+e2e                 Playwright-сценарии, проверки качества и визуальные снимки
+scripts             валидация контента
+```
+
+## Сечения
+
+`public/sections/engine.html` — перенесённый движок из проекта [sechenie-engine](https://github.com/GovnocoderAI/sechenie-engine). В `public/sections/bridge.js` добавлен мост:
+
+- синхронизация темы платформы с движком;
+- загрузка пресета тела и секущей плоскости;
+- получение снимка сечения в PNG;
+- базовые подписи элементов управления для доступности.
+
+Страница `#/sections` встраивает движок через `iframe`. Для задачи № 14 загружается пресет с правильной четырёхугольной пирамидой и сечением через вершины A, C и S.
+
+## Данные и приватность
+
+Сервера и аккаунтов нет. Прогресс, варианты, настройки и попытки хранятся в localStorage, доски — в IndexedDB. Аналитика и трекеры не подключены. Резервная копия прогресса, вариантов и настроек экспортируется в JSON на странице настроек; доски в неё не входят.
+
+## Ограничения версии 1.0.0
+
+- Нет регистрации, облачной синхронизации, классов и домашних заданий.
+- Нет полного банка ФИПИ: только стартовый набор из 72 задач.
+- Развёрнутые ответы проверяются самостоятельно по эталону и критериям.
+- Формулы на доске — текстовая надпись, а не полноценный математический редактор.
+- Доски не входят в общую резервную копию.
+
+## Лицензия
+
+MIT
