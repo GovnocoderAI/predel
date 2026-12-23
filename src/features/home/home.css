@@ -2,6 +2,15 @@
   padding: 66px 0;
 }
 
+.home .subjects-section,
+.home .features-section,
+.home .tools-section,
+.home .steps-section,
+.home .cta-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 640px;
+}
+
 .section-head {
   display: flex;
   align-items: flex-end;
