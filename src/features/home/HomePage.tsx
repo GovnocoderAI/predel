@@ -198,7 +198,7 @@ export function HomePage() {
             <div className="hero__stats">
               <div>
                 <strong>72</strong>
-                <span>задачи демоверсий</span>
+                <span>задачи в формате ЕГЭ</span>
               </div>
               <div>
                 <strong>3</strong>

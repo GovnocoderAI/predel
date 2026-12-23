@@ -38,7 +38,6 @@ test.describe('конструктор сечений', () => {
   test('синхронизирует тему с движком и работает без задачи', async ({ page }) => {
     await page.goto('./#/sections')
     await expect(page.getByRole('heading', { level: 1, name: 'Сечения многогранников' })).toBeVisible()
-    const inner = page.frames().find((item) => item.url().includes('/sections/engine.html'))
     await expect.poll(() => page.frames().some((item) => item.url().includes('/sections/engine.html'))).toBe(true)
     const frame = page.frames().find((item) => item.url().includes('/sections/engine.html'))!
     await page.locator('.theme-toggle').click()
@@ -47,7 +46,6 @@ test.describe('конструктор сечений', () => {
     await expect.poll(async () => frame.evaluate(() => document.body.classList.contains('blue'))).toBe(true)
     await page.locator('.theme-toggle').click()
     await expect.poll(async () => frame.evaluate(() => !document.body.classList.contains('dark') && !document.body.classList.contains('blue'))).toBe(true)
-    expect(inner).toBeTruthy()
   })
 
   test('неизвестная задача не ломает движок', async ({ page }) => {
