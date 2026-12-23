@@ -157,9 +157,10 @@
   line-height: 1.6;
 }
 
-.site-footer h4 {
-  margin-bottom: 10px;
+.site-footer__heading {
+  margin: 0 0 10px;
   font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mut);

@@ -11,6 +11,9 @@ test.describe('визуальные снимки', () => {
       }, theme)
       await page.goto('./')
       await expect(page.getByRole('heading', { level: 1 })).toContainText('Подготовка к ЕГЭ')
+      await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+      await expect(page.getByRole('heading', { name: 'Собери пробный вариант и найди слабые темы' })).toBeVisible()
+      await page.evaluate(() => window.scrollTo(0, 0))
       await expect(page.locator('.site-footer')).toBeVisible()
       await page.evaluate(() => document.fonts.ready)
       await expect(page).toHaveScreenshot(`home-${theme}.png`, {

@@ -168,7 +168,7 @@ function Footer() {
             </p>
           </div>
           <div>
-            <h4>Предметы</h4>
+            <p className="site-footer__heading">Предметы</p>
             <div className="site-footer__links">
               {SUBJECT_LIST.map((subject) => (
                 <Link key={subject.id} to={`/${subject.id}`}>
@@ -178,7 +178,7 @@ function Footer() {
             </div>
           </div>
           <div>
-            <h4>Разделы</h4>
+            <p className="site-footer__heading">Разделы</p>
             <div className="site-footer__links">
               <Link to={`/${lastSubject}/tasks`}>Банк задач</Link>
               <Link to={`/${lastSubject}/trainer`}>Тренажёр экзамена</Link>
