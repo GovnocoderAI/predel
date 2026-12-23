@@ -15,13 +15,13 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import { Logo } from './components/Logo'
 import { ScrollToTop } from './components/ScrollToTop'
 import { ThemeToggle } from './components/ThemeToggle'
+import { HomePage } from './features/home/HomePage'
 import { SubjectLayout } from './features/subject/SubjectLayout'
 import { isSubjectId, SUBJECT_LIST, type SubjectId } from './lib/subjects'
 import { applyTheme, useSettings } from './stores/settings'
 import { NotFoundPage } from './app/NotFoundPage'
 import './app/app.css'
 
-const HomePage = lazy(() => import('./features/home/HomePage').then((module) => ({ default: module.HomePage })))
 const SubjectDashboard = lazy(() =>
   import('./features/subject/SubjectDashboard').then((module) => ({ default: module.SubjectDashboard })),
 )
