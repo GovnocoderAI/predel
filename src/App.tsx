@@ -28,6 +28,9 @@ const SubjectDashboard = lazy(() =>
 )
 const TaskBankPage = lazy(() => import('./features/bank/TaskBankPage').then((module) => ({ default: module.TaskBankPage })))
 const TaskPage = lazy(() => import('./features/task/TaskPage').then((module) => ({ default: module.TaskPage })))
+const BuilderPage = lazy(() => import('./features/builder/BuilderPage').then((module) => ({ default: module.BuilderPage })))
+const TrainerPage = lazy(() => import('./features/trainer/TrainerPage').then((module) => ({ default: module.TrainerPage })))
+const AttemptPage = lazy(() => import('./features/trainer/AttemptPage').then((module) => ({ default: module.AttemptPage })))
 
 function PageLoader() {
   return (
@@ -248,10 +251,10 @@ function AppFrame() {
             <Route index element={<SubjectDashboard />} />
             <Route path="tasks" element={<TaskBankPage />} />
             <Route path="task/:taskId" element={<TaskPage />} />
-            <Route path="trainer" element={<SubjectPlaceholder view="trainer" />} />
-            <Route path="builder" element={<SubjectPlaceholder view="builder" />} />
-            <Route path="variants" element={<SubjectPlaceholder view="variants" />} />
-            <Route path="attempt/:attemptId" element={<SubjectPlaceholder view="attempt" />} />
+            <Route path="trainer" element={<TrainerPage />} />
+            <Route path="builder" element={<BuilderPage />} />
+            <Route path="variants" element={<BuilderPage />} />
+            <Route path="attempt/:attemptId" element={<AttemptPage />} />
             <Route path="methods" element={<SubjectPlaceholder view="methods" />} />
             <Route path="methods/:methodId" element={<SubjectPlaceholder view="method" />} />
           </Route>

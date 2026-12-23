@@ -26,6 +26,8 @@ test.describe('визуальные снимки', () => {
     { name: 'bank-math', route: '/#/math/tasks', ready: 'Найдено' },
     { name: 'task-math', route: '/#/math/task/math-01-01', ready: 'Условие' },
     { name: 'task-detailed', route: '/#/math/task/math-13-01', ready: 'Развёрнутое решение' },
+    { name: 'builder-math', route: '/#/math/builder', ready: 'Предпросмотр варианта' },
+    { name: 'trainer-math', route: '/#/math/trainer', ready: 'Проверь себя в формате настоящего ЕГЭ' },
   ]
 
   for (const item of pages) {
