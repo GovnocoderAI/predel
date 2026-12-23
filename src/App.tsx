@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import {
   BarChart3,
   BookOpen,
@@ -15,12 +15,28 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import { Logo } from './components/Logo'
 import { ScrollToTop } from './components/ScrollToTop'
 import { ThemeToggle } from './components/ThemeToggle'
-import { HomePage } from './features/home/HomePage'
 import { PlaceholderPage } from './features/placeholder/PlaceholderPage'
+import { SubjectLayout } from './features/subject/SubjectLayout'
 import { isSubjectId, SUBJECTS, SUBJECT_LIST, type SubjectId } from './lib/subjects'
 import { applyTheme, useSettings } from './stores/settings'
 import { NotFoundPage } from './app/NotFoundPage'
 import './app/app.css'
+
+const HomePage = lazy(() => import('./features/home/HomePage').then((module) => ({ default: module.HomePage })))
+const SubjectDashboard = lazy(() =>
+  import('./features/subject/SubjectDashboard').then((module) => ({ default: module.SubjectDashboard })),
+)
+const TaskBankPage = lazy(() => import('./features/bank/TaskBankPage').then((module) => ({ default: module.TaskBankPage })))
+const TaskPage = lazy(() => import('./features/task/TaskPage').then((module) => ({ default: module.TaskPage })))
+
+function PageLoader() {
+  return (
+    <div className="page-loader" role="status" aria-live="polite">
+      <span aria-hidden="true" />
+      Загрузка раздела
+    </div>
+  )
+}
 
 const navItems = [
   { key: 'home', label: 'Главная', icon: Home },
@@ -176,33 +192,13 @@ function Footer() {
   )
 }
 
-type SubjectView =
-  | 'overview'
-  | 'tasks'
-  | 'task'
-  | 'trainer'
-  | 'builder'
-  | 'variants'
-  | 'attempt'
-  | 'methods'
-  | 'method'
+type SubjectView = 'trainer' | 'builder' | 'variants' | 'attempt' | 'methods' | 'method'
 
 function SubjectPlaceholder({ view }: { view: SubjectView }) {
   const { subject } = useParams()
   if (!isSubjectId(subject)) return <NotFoundPage />
   const config = SUBJECTS[subject]
   const copy: Record<SubjectView, [string, string, string]> = {
-    overview: [
-      `${config.name} · ЕГЭ 2027`,
-      `${config.name}: обзор предмета`,
-      `${config.taskCount} заданий, ${config.maxPrimary} первичных баллов и ${config.durationMinutes} минут. Дашборд предмета появится на следующем шаге.`,
-    ],
-    tasks: [
-      `${config.name} · Банк задач`,
-      'Банк задач',
-      'Фильтры по номерам, темам и сложности, поиск, автопроверка и решения. Раздел наполняется на следующем шаге.',
-    ],
-    task: [`${config.name} · Задача`, 'Страница задачи', 'Условие, ответ, решение и доска будут собраны на следующем шаге.'],
     trainer: [
       `${config.name} · Тренажёр`,
       'Тренажёр экзамена',
@@ -234,38 +230,6 @@ function SubjectPlaceholder({ view }: { view: SubjectView }) {
   )
 }
 
-function SubjectIndex() {
-  const { subject } = useParams()
-  if (!isSubjectId(subject)) return <NotFoundPage />
-  const config = SUBJECTS[subject]
-  return (
-    <div className="container page">
-      <div className="page-head">
-        <div>
-          <span className="eyebrow">{config.name} · ЕГЭ 2027</span>
-          <h1>{config.name}</h1>
-          <p>{config.description}</p>
-        </div>
-      </div>
-      <div className="card" style={{ padding: 24 }}>
-        <h2 style={{ fontSize: 22 }}>Раздел готовится</h2>
-        <p className="muted" style={{ marginTop: 8 }}>
-          Банк задач, тренажёр, конструктор и методы появятся в следующих ветках. Структура предмета уже
-          зафиксирована: {config.taskCount} заданий, {config.maxPrimary} первичных баллов, {config.durationMinutes} минут.
-        </p>
-        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 16 }}>
-          <Link to={`/${subject}/tasks`} className="btn btn--primary">
-            Банк задач
-          </Link>
-          <Link to="/" className="btn">
-            Все предметы
-          </Link>
-        </div>
-      </div>
-    </div>
-  )
-}
-
 function AppFrame() {
   const theme = useSettings((state) => state.theme)
 
@@ -277,17 +241,20 @@ function AppFrame() {
     <div className="app-shell">
       <Header />
       <main className="app-main">
-        <Routes>
+        <Suspense fallback={<PageLoader />}>
+          <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/:subject" element={<SubjectIndex />} />
-          <Route path="/:subject/tasks" element={<SubjectPlaceholder view="tasks" />} />
-          <Route path="/:subject/task/:taskId" element={<SubjectPlaceholder view="task" />} />
-          <Route path="/:subject/trainer" element={<SubjectPlaceholder view="trainer" />} />
-          <Route path="/:subject/builder" element={<SubjectPlaceholder view="builder" />} />
-          <Route path="/:subject/variants" element={<SubjectPlaceholder view="variants" />} />
-          <Route path="/:subject/attempt/:attemptId" element={<SubjectPlaceholder view="attempt" />} />
-          <Route path="/:subject/methods" element={<SubjectPlaceholder view="methods" />} />
-          <Route path="/:subject/methods/:methodId" element={<SubjectPlaceholder view="method" />} />
+          <Route path="/:subject" element={<SubjectLayout />}>
+            <Route index element={<SubjectDashboard />} />
+            <Route path="tasks" element={<TaskBankPage />} />
+            <Route path="task/:taskId" element={<TaskPage />} />
+            <Route path="trainer" element={<SubjectPlaceholder view="trainer" />} />
+            <Route path="builder" element={<SubjectPlaceholder view="builder" />} />
+            <Route path="variants" element={<SubjectPlaceholder view="variants" />} />
+            <Route path="attempt/:attemptId" element={<SubjectPlaceholder view="attempt" />} />
+            <Route path="methods" element={<SubjectPlaceholder view="methods" />} />
+            <Route path="methods/:methodId" element={<SubjectPlaceholder view="method" />} />
+          </Route>
           <Route
             path="/boards"
             element={
@@ -339,7 +306,8 @@ function AppFrame() {
             }
           />
           <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
       <MobileNav />

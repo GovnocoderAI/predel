@@ -112,6 +112,32 @@
   min-width: 0;
 }
 
+.page-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46vh;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.page-loader span {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--ln-2);
+  border-top-color: var(--acc);
+  border-radius: 50%;
+  animation: page-loader-spin 0.7s linear infinite;
+}
+
+@keyframes page-loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .site-footer {
   margin-top: 20px;
   border-top: 1px solid var(--ln);

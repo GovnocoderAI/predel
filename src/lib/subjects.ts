@@ -147,7 +147,7 @@ export const SUBJECTS: Record<SubjectId, SubjectConfig> = {
     tagline: 'Точные методы для всех 19 номеров',
     description:
       'Планиметрия, стереометрия, производные, вероятности, параметры и экономические задачи. Каждый номер с разбором и возможностью собрать собственный вариант.',
-    color: '#6c5ce7',
+    color: '#5a49d4',
     colorSoft: '#ece9ff',
     gradient: 'linear-gradient(135deg, #6c5ce7 0%, #9b8df8 55%, #39d0a7 130%)',
     examYear: 2027,
