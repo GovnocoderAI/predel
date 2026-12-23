@@ -33,6 +33,7 @@ const TrainerPage = lazy(() => import('./features/trainer/TrainerPage').then((mo
 const AttemptPage = lazy(() => import('./features/trainer/AttemptPage').then((module) => ({ default: module.AttemptPage })))
 const BoardsPage = lazy(() => import('./features/boards/BoardsPage').then((module) => ({ default: module.BoardsPage })))
 const BoardPage = lazy(() => import('./features/boards/BoardPage').then((module) => ({ default: module.BoardPage })))
+const SectionPage = lazy(() => import('./features/sections/SectionPage').then((module) => ({ default: module.SectionPage })))
 
 function PageLoader() {
   return (
@@ -262,16 +263,7 @@ function AppFrame() {
           </Route>
           <Route path="/boards" element={<BoardsPage />} />
           <Route path="/boards/:boardId" element={<BoardPage />} />
-          <Route
-            path="/sections"
-            element={
-              <PlaceholderPage
-                eyebrow="Инструменты"
-                title="Конструктор сечений"
-                description="3D-движок сечений из sechenie-engine будет перенесён вместе с пресетами задач."
-              />
-            }
-          />
+          <Route path="/sections" element={<SectionPage />} />
           <Route
             path="/progress"
             element={
