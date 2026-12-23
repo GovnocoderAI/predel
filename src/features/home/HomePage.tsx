@@ -16,14 +16,14 @@ import './home.css'
 const HomeBelowFold = lazy(() => import('./HomeBelowFold'))
 
 const leans = [
-  { icon: Check, text: '╨Ф╨╡╨╝╨╛╨▓╨╡╤А╤Б╨╕╨╕ ╨╕ ╤Б╨┐╨╡╤Ж╨╕╤Д╨╕╨║╨░╤Ж╨╕╨╕ ╨д╨Ш╨Я╨Ш 2027' },
-  { icon: ShieldCheck, text: '╨Я╤А╨╛╨│╤А╨╡╤Б╤Б ╤Е╤А╨░╨╜╨╕╤В╤Б╤П ╨▓ ╨▒╤А╨░╤Г╨╖╨╡╤А╨╡' },
-  { icon: Zap, text: '╨С╨╡╨╖ ╤А╨╡╨│╨╕╤Б╤В╤А╨░╤Ж╨╕╨╕ ╨╕ ╨╛╨┐╨╗╨░╤В╤Л' },
+  { icon: Check, text: 'Демоверсии и спецификации ФИПИ 2027' },
+  { icon: ShieldCheck, text: 'Прогресс хранится в браузере' },
+  { icon: Zap, text: 'Без регистрации и оплаты' },
 ]
 
 function HeroCube() {
   return (
-    <svg viewBox="0 0 260 220" className="hero-cube" role="img" aria-label="╨Ъ╤Г╨▒ ╤Б ╨┐╨╛╤Б╤В╤А╨╛╨╡╨╜╨╜╤Л╨╝ ╤Б╨╡╤З╨╡╨╜╨╕╨╡╨╝">
+    <svg viewBox="0 0 260 220" className="hero-cube" role="img" aria-label="Куб с построенным сечением">
       <defs>
         <linearGradient id="cube-face" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor="#6c5ce7" stopOpacity="0.18" />
