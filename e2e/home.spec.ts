@@ -15,7 +15,9 @@ test.describe('главная страница', () => {
     await expect(page.getByRole('heading', { name: 'Математика' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Физика' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Информатика' })).toBeVisible()
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
     await expect(page.getByRole('heading', { name: 'Всё для подготовки в одном месте' })).toBeVisible()
+    await page.evaluate(() => window.scrollTo(0, 0))
     await page.getByRole('link', { name: /Открыть предмет/ }).first().click()
     await expect(page).toHaveURL(/#\/math$/)
     await expect(page.getByRole('heading', { level: 1, name: 'Математика' })).toBeVisible()
@@ -38,6 +40,9 @@ test.describe('главная страница', () => {
 
   test('не имеет горизонтального переполнения на всех ширинах', async ({ page }) => {
     await page.goto('./')
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+    await expect(page.getByRole('heading', { name: 'Собери пробный вариант и найди слабые темы' })).toBeVisible()
+    await page.evaluate(() => window.scrollTo(0, 0))
     for (const width of widths) {
       await page.setViewportSize({ width, height: 900 })
       const overflow = await page.evaluate(() => {
@@ -65,6 +70,9 @@ test.describe('главная страница', () => {
 
   test('не имеет критичных нарушений доступности', async ({ page }) => {
     await page.goto('./')
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+    await expect(page.getByRole('heading', { name: 'Собери пробный вариант и найди слабые темы' })).toBeVisible()
+    await page.evaluate(() => window.scrollTo(0, 0))
     const result = await new AxeBuilder({ page }).analyze()
     const serious = result.violations.filter((item) => item.impact === 'critical' || item.impact === 'serious')
     expect(serious).toEqual([])
