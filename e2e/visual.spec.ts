@@ -10,8 +10,31 @@ test.describe('визуальные снимки', () => {
         window.localStorage.setItem('predel-settings', JSON.stringify({ state: { theme: value, lastSubject: 'math' }, version: 1 }))
       }, theme)
       await page.goto('./')
+      await expect(page.getByRole('heading', { level: 1 })).toContainText('Подготовка к ЕГЭ')
+      await expect(page.locator('.site-footer')).toBeVisible()
       await page.evaluate(() => document.fonts.ready)
       await expect(page).toHaveScreenshot(`home-${theme}.png`, {
+        fullPage: true,
+        animations: 'disabled',
+        maxDiffPixelRatio: 0.02,
+      })
+    })
+  }
+
+  const pages = [
+    { name: 'subject-math', route: '/#/math', ready: 'Задания по номерам' },
+    { name: 'bank-math', route: '/#/math/tasks', ready: 'Найдено' },
+    { name: 'task-math', route: '/#/math/task/math-01-01', ready: 'Условие' },
+    { name: 'task-detailed', route: '/#/math/task/math-13-01', ready: 'Развёрнутое решение' },
+  ]
+
+  for (const item of pages) {
+    test(`страница ${item.name}`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+      await page.goto(`./${item.route}`)
+      await expect(page.getByText(item.ready).first()).toBeVisible()
+      await page.evaluate(() => document.fonts.ready)
+      await expect(page).toHaveScreenshot(`${item.name}.png`, {
         fullPage: true,
         animations: 'disabled',
         maxDiffPixelRatio: 0.02,
