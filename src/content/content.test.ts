@@ -32,6 +32,23 @@ describe('пакеты контента', () => {
     expect(packs.map((pack) => pack.subject)).toEqual(['math', 'physics', 'informatics'])
   })
 
+  it('закрывает все номера и методы трёх предметов', () => {
+    expect(tasks).toHaveLength(72)
+    expect(packs.map((pack) => pack.tasks.length)).toEqual([19, 26, 27])
+    expect(packs.flatMap((pack) => pack.methods)).toHaveLength(17)
+    for (const pack of packs) {
+      const config = pack.subject === 'math' ? 19 : pack.subject === 'physics' ? 26 : 27
+      const taskNumbers = new Set(pack.tasks.map((task) => task.number))
+      const methodNumbers = new Set(pack.methods.flatMap((method) => method.examNumbers))
+      for (let number = 1; number <= config; number += 1) {
+        expect(taskNumbers.has(number), `${pack.subject}: задача ${number}`).toBe(true)
+        expect(methodNumbers.has(number), `${pack.subject}: метод ${number}`).toBe(true)
+      }
+      expect(pack.tasks.every((task) => task.methodIds.length > 0)).toBe(true)
+      expect(pack.methods.every((method) => method.relatedTaskIds.length > 0)).toBe(true)
+    }
+  })
+
   it('у каждой задачи есть решение, источник и допустимая сложность', () => {
     for (const task of tasks) {
       expect(task.solution.length).toBeGreaterThan(0)

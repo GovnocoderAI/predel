@@ -218,6 +218,10 @@
   font-size: 10.5px;
 }
 
+.bank-number.is-active .bank-number__count {
+  color: var(--acc);
+}
+
 .bank-chips {
   display: flex;
   flex-wrap: wrap;

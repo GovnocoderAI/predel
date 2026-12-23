@@ -14,10 +14,10 @@ describe('дашборд предмета', () => {
   it('показывает структуру и реальные задачи из пакета', async () => {
     renderSubject('/math')
     expect(await screen.findByRole('heading', { level: 1, name: 'Математика' })).toBeInTheDocument()
-    expect(await screen.findByText('0 из 3 задач', { exact: false })).toBeInTheDocument()
+    expect(await screen.findByText('0 из 19 задач', { exact: false })).toBeInTheDocument()
     expect(screen.getByText('Задания по номерам')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Планиметрия/ })).toHaveAttribute('href', '/math/tasks?number=1')
-    expect(screen.getAllByText('Задачи появятся в следующем обновлении').length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('link', { name: /решено/ })).toHaveLength(19)
   })
 
   it('показывает прогресс после решения задачи', async () => {
@@ -28,7 +28,7 @@ describe('дашборд предмета', () => {
       cart: { math: ['math-01-01'], physics: [], informatics: [] },
     })
     renderSubject('/math')
-    expect(await screen.findByText('1 из 3 задач', { exact: false })).toBeInTheDocument()
+    expect(await screen.findByText('1 из 19 задач', { exact: false })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /В варианте: 1/ })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Продолжить подготовку/ })).toBeInTheDocument()
   })
@@ -40,20 +40,20 @@ describe('банк задач', () => {
     renderSubject('/math/tasks')
     expect(await screen.findByRole('heading', { level: 1, name: 'Банк задач' })).toBeInTheDocument()
     expect(await screen.findByRole('heading', { name: 'Вписанная окружность и периметр четырёхугольника' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Логарифмическое уравнение с отбором корней' })).toBeInTheDocument()
-    expect(screen.getByText(/Найдено/)).toHaveTextContent('3 из 3')
-
-    await user.click(screen.getByRole('button', { name: 'Базовый' }))
-    await waitFor(() => expect(screen.getByText(/Найдено/)).toHaveTextContent('2 из 3'))
-    expect(screen.queryByRole('heading', { name: 'Логарифмическое уравнение с отбором корней' })).not.toBeInTheDocument()
+    expect(screen.getByText(/Найдено/)).toHaveTextContent('19 из 19')
 
     const search = screen.getByLabelText('Поиск по задачам')
     await user.type(search, 'иррациональное')
-    await waitFor(() => expect(screen.getByText(/Найдено/)).toHaveTextContent('1 из 3'))
+    await waitFor(() => expect(screen.getByText(/Найдено/)).toHaveTextContent('1 из 19'))
     expect(screen.getByRole('heading', { name: 'Иррациональное уравнение' })).toBeInTheDocument()
 
     await user.click(screen.getAllByRole('button', { name: /Сбросить фильтры/ })[0]!)
-    await waitFor(() => expect(screen.getByText(/Найдено/)).toHaveTextContent('3 из 3'))
+    await waitFor(() => expect(screen.getByText(/Найдено/)).toHaveTextContent('19 из 19'))
+
+    await user.click(screen.getByRole('button', { name: /6\s*Уравнения/ }))
+    await waitFor(() => expect(screen.getByText(/Найдено/)).toHaveTextContent('1 из 19'))
+    expect(screen.getByRole('heading', { name: 'Иррациональное уравнение' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Логарифмическое уравнение с отбором корней' })).not.toBeInTheDocument()
   })
 
   it('показывает пустое состояние и сбрасывает его', async () => {
@@ -159,7 +159,7 @@ describe('страница задачи', () => {
     expect(await screen.findByText('Неверно', { selector: 'strong' })).toBeInTheDocument()
     const next = screen.getByRole('link', { name: /Следующая/ })
     await user.click(next)
-    expect(await screen.findByRole('heading', { level: 1, name: 'Иррациональное уравнение' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Скалярное произведение векторов' })).toBeInTheDocument()
     expect(screen.getByLabelText('Ответ')).toHaveValue('')
     expect(screen.queryByText('Неверно', { selector: 'strong' })).not.toBeInTheDocument()
   })
