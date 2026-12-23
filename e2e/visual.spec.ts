@@ -29,6 +29,10 @@ test.describe('визуальные снимки', () => {
     { name: 'builder-math', route: '/#/math/builder', ready: 'Предпросмотр варианта' },
     { name: 'trainer-math', route: '/#/math/trainer', ready: 'Проверь себя в формате настоящего ЕГЭ' },
     { name: 'boards-list', route: '/#/boards', ready: 'Досок пока нет' },
+    { name: 'methods-math', route: '/#/math/methods', ready: 'Методы решения' },
+    { name: 'method-algebra', route: '/#/math/methods/math-algebra', ready: 'Теория и идея' },
+    { name: 'progress-empty', route: '/#/progress', ready: 'Статистика появится после первых решений' },
+    { name: 'settings', route: '/#/settings', ready: 'Настройки и данные' },
   ]
 
   test('редактор доски', async ({ page }) => {

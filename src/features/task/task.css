@@ -660,6 +660,33 @@
   border-top: 1px solid var(--ln);
 }
 
+.task-side__methods {
+  display: grid;
+  gap: 5px;
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ln);
+}
+
+.task-side__methods h4 {
+  color: var(--mut);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.task-side__methods a {
+  color: var(--acc);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.task-side__methods a:hover {
+  text-decoration: underline;
+}
+
 .task-side__nav {
   display: grid;
   gap: 7px;

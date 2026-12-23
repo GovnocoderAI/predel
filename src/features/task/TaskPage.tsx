@@ -129,6 +129,7 @@ export function TaskPage() {
   }
 
   const examNumber = getExamNumber(subject, task.number)
+  const taskMethods = pack.methods.filter((method) => task.methodIds.includes(method.id))
   const answer = task.answer
   const inCart = cart.includes(task.id)
   const isDetailed = answer.kind === 'detailed'
@@ -527,6 +528,16 @@ export function TaskPage() {
                 {task.tags.map((tag) => (
                   <Link key={tag} to={`/${subject}/tasks?tag=${encodeURIComponent(tag)}`} className="tag">
                     {tag}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+            {taskMethods.length > 0 ? (
+              <div className="task-side__methods">
+                <h4>Методы решения</h4>
+                {taskMethods.map((method) => (
+                  <Link key={method.id} to={`/${subject}/methods/${method.id}`}>
+                    {method.title}
                   </Link>
                 ))}
               </div>

@@ -10,14 +10,13 @@ import {
   Settings,
   Timer,
 } from 'lucide-react'
-import { HashRouter, Link, Route, Routes, useLocation, useParams } from 'react-router-dom'
+import { HashRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { Logo } from './components/Logo'
 import { ScrollToTop } from './components/ScrollToTop'
 import { ThemeToggle } from './components/ThemeToggle'
-import { PlaceholderPage } from './features/placeholder/PlaceholderPage'
 import { SubjectLayout } from './features/subject/SubjectLayout'
-import { isSubjectId, SUBJECTS, SUBJECT_LIST, type SubjectId } from './lib/subjects'
+import { isSubjectId, SUBJECT_LIST, type SubjectId } from './lib/subjects'
 import { applyTheme, useSettings } from './stores/settings'
 import { NotFoundPage } from './app/NotFoundPage'
 import './app/app.css'
@@ -34,6 +33,10 @@ const AttemptPage = lazy(() => import('./features/trainer/AttemptPage').then((mo
 const BoardsPage = lazy(() => import('./features/boards/BoardsPage').then((module) => ({ default: module.BoardsPage })))
 const BoardPage = lazy(() => import('./features/boards/BoardPage').then((module) => ({ default: module.BoardPage })))
 const SectionPage = lazy(() => import('./features/sections/SectionPage').then((module) => ({ default: module.SectionPage })))
+const MethodsPage = lazy(() => import('./features/methods/MethodsPage').then((module) => ({ default: module.MethodsPage })))
+const MethodPage = lazy(() => import('./features/methods/MethodPage').then((module) => ({ default: module.MethodPage })))
+const ProgressPage = lazy(() => import('./features/progress/ProgressPage').then((module) => ({ default: module.ProgressPage })))
+const SettingsPage = lazy(() => import('./features/settings/SettingsPage').then((module) => ({ default: module.SettingsPage })))
 
 function PageLoader() {
   return (
@@ -198,44 +201,6 @@ function Footer() {
   )
 }
 
-type SubjectView = 'trainer' | 'builder' | 'variants' | 'attempt' | 'methods' | 'method'
-
-function SubjectPlaceholder({ view }: { view: SubjectView }) {
-  const { subject } = useParams()
-  if (!isSubjectId(subject)) return <NotFoundPage />
-  const config = SUBJECTS[subject]
-  const copy: Record<SubjectView, [string, string, string]> = {
-    trainer: [
-      `${config.name} · Тренажёр`,
-      'Тренажёр экзамена',
-      'Таймер, бланк ответов, навигация и разбор результата. Раздел появится после сборки банка задач.',
-    ],
-    builder: [
-      `${config.name} · Конструктор`,
-      'Конструктор вариантов',
-      'Собери вариант по структуре экзамена или из выбранных номеров. Раздел появится после сборки банка задач.',
-    ],
-    variants: [`${config.name} · Варианты`, 'Мои варианты', 'Сохранённые варианты и ссылки на них появятся вместе с конструктором.'],
-    attempt: [`${config.name} · Результат`, 'Результат попытки', 'Разбор попытки появится вместе с тренажёром.'],
-    methods: [
-      `${config.name} · Методы`,
-      'Методы решения',
-      'Алгоритмы, примеры и типичные ошибки по каждому номеру. Раздел наполняется вместе с банком задач.',
-    ],
-    method: [`${config.name} · Метод`, 'Статья метода', 'Подробный разбор типа задания появится вместе с методическим разделом.'],
-  }
-  const [eyebrow, title, description] = copy[view]
-  return (
-    <PlaceholderPage
-      eyebrow={eyebrow}
-      title={title}
-      description={description}
-      backTo={`/${subject}`}
-      backLabel={`К предмету «${config.name}»`}
-    />
-  )
-}
-
 function AppFrame() {
   const theme = useSettings((state) => state.theme)
 
@@ -258,32 +223,14 @@ function AppFrame() {
             <Route path="builder" element={<BuilderPage />} />
             <Route path="variants" element={<BuilderPage />} />
             <Route path="attempt/:attemptId" element={<AttemptPage />} />
-            <Route path="methods" element={<SubjectPlaceholder view="methods" />} />
-            <Route path="methods/:methodId" element={<SubjectPlaceholder view="method" />} />
+            <Route path="methods" element={<MethodsPage />} />
+            <Route path="methods/:methodId" element={<MethodPage />} />
           </Route>
           <Route path="/boards" element={<BoardsPage />} />
           <Route path="/boards/:boardId" element={<BoardPage />} />
           <Route path="/sections" element={<SectionPage />} />
-          <Route
-            path="/progress"
-            element={
-              <PlaceholderPage
-                eyebrow="Статистика"
-                title="Прогресс"
-                description="Решённые задачи, точность по номерам и история попыток появятся после сборки банка и тренажёра."
-              />
-            }
-          />
-          <Route
-            path="/settings"
-            element={
-              <PlaceholderPage
-                eyebrow="Настройки"
-                title="Настройки"
-                description="Темы, экспорт данных и сброс прогресса появятся в финальных ветках."
-              />
-            }
-          />
+          <Route path="/progress" element={<ProgressPage />} />
+          <Route path="/settings" element={<SettingsPage />} />
           <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
