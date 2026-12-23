@@ -11,9 +11,9 @@ describe('главная страница', () => {
       </MemoryRouter>,
     )
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Подготовка к ЕГЭ')
-    expect(screen.getByRole('heading', { name: 'Математика' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Физика' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Информатика' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Математика' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Физика' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Информатика' })).toBeInTheDocument()
     expect(await screen.findByRole('heading', { name: 'Банк задач' })).toBeInTheDocument()
     expect(await screen.findByRole('heading', { name: 'Конструктор вариантов' })).toBeInTheDocument()
     expect(await screen.findByRole('heading', { name: 'Тренажёр экзамена' })).toBeInTheDocument()
@@ -21,12 +21,14 @@ describe('главная страница', () => {
     expect(await screen.findByRole('heading', { name: 'Конструктор сечений' })).toBeInTheDocument()
   })
 
-  it('ведёт на страницы предметов и инструментов', () => {
+  it('ведёт на страницы предметов и инструментов', async () => {
     render(
       <MemoryRouter>
         <HomePage />
       </MemoryRouter>,
     )
+    expect(await screen.findByRole('heading', { name: 'Математика' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: 'Банк задач' })).toBeInTheDocument()
     const links = screen.getAllByRole('link').map((link) => link.getAttribute('href'))
     expect(links).toContain('/math')
     expect(links).toContain('/physics')
