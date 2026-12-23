@@ -125,9 +125,10 @@
   width: min(470px, 90%);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: conic-gradient(from 140deg, rgba(108, 92, 231, 0.42), rgba(57, 208, 167, 0.3), rgba(228, 87, 46, 0.25), rgba(108, 92, 231, 0.42));
-  filter: blur(72px);
-  opacity: 0.62;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(108, 92, 231, 0.42), transparent 58%),
+    radial-gradient(circle at 72% 68%, rgba(57, 208, 167, 0.32), transparent 62%);
+  opacity: 0.85;
   pointer-events: none;
 }
 

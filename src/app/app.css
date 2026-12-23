@@ -8,10 +8,8 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--header-bg);
-  border-bottom: 1px solid color-mix(in srgb, var(--ln) 75%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--pan);
+  border-bottom: 1px solid var(--ln);
 }
 
 .site-header__inner {
@@ -341,10 +339,8 @@
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     padding-bottom: env(safe-area-inset-bottom);
-    background: var(--header-bg);
+    background: var(--pan);
     border-top: 1px solid var(--ln);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
   }
 
   .mobile-nav__link {
